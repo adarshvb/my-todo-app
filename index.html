@@ -111,6 +111,56 @@
       text-align: center;
       padding: 12px;
     }
+
+    /* The row holding the title and the dark mode toggle */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    #themeToggle {
+      background: transparent;
+      font-size: 22px;
+      padding: 4px 8px;
+    }
+
+    /* ============================================================
+       DARK MODE
+       When the <body> has the class "dark", these rules override
+       the normal colors. JavaScript adds/removes that class when
+       you click the toggle.
+       ============================================================ */
+    body.dark {
+      background: #14151a;
+    }
+
+    body.dark .card {
+      background: #1f2128;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    body.dark h1 {
+      color: #f4f5f7;
+    }
+
+    body.dark #taskInput {
+      background: #2a2d36;
+      border-color: #3a3d46;
+      color: #f4f5f7;
+    }
+
+    body.dark li {
+      border-bottom-color: #2f323b;
+    }
+
+    body.dark li span {
+      color: #e6e6e6;
+    }
+
+    body.dark .empty {
+      color: #888;
+    }
   </style>
 </head>
 
@@ -120,7 +170,11 @@
        page: headings, text boxes, buttons, lists.
        ============================================================ -->
   <div class="card">
-    <h1>📝 My To-Do List</h1>
+    <div class="header">
+      <h1>📝 My To-Do List</h1>
+      <!-- The dark mode toggle. The icon flips between moon and sun. -->
+      <button id="themeToggle" title="Toggle dark mode">🌙</button>
+    </div>
 
     <div class="input-row">
       <!-- A text box where you type a task -->
@@ -217,6 +271,23 @@
     input.addEventListener("keydown", function (e) {
       if (e.key === "Enter") addTask();
     });
+
+    // ----- Dark mode toggle -----
+    const themeToggle = document.getElementById("themeToggle");
+
+    // When the page loads, apply whatever theme was saved last time.
+    if (localStorage.getItem("theme") === "dark") {
+      document.body.classList.add("dark");
+      themeToggle.textContent = "☀️"; // show the sun (click to go light)
+    }
+
+    // When the toggle is clicked, flip the theme and remember the choice.
+    themeToggle.onclick = function () {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      themeToggle.textContent = isDark ? "☀️" : "🌙";
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    };
 
     // Draw the list when the page first loads.
     render();
